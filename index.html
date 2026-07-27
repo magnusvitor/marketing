@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing do Zero — Transforme Conhecimento em Oportunidades</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- hls.js -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@0.14.17/dist/hls.min.js"></script>
+
+  <style>
+    /* ===== RESET ===== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #070b0a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ===== VIDEO BACKGROUND ===== */
+    .hero-video-wrapper {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .hero-video-wrapper video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+    }
+
+    .hero-video-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        #070b0a 0%,
+        rgba(7, 11, 10, 0.35) 40%,
+        transparent 65%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-video-wrapper .bottom-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        0deg,
+        #070b0a 0%,
+        rgba(7, 11, 10, 0.7) 30%,
+        transparent 55%
+      );
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* ===== GRID LINES ===== */
+    .grid-lines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .grid-lines .line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .grid-lines .line:nth-child(1) { left: 25%; }
+    .grid-lines .line:nth-child(2) { left: 50%; }
+    .grid-lines .line:nth-child(3) { left: 75%; }
+
+    /* ===== CENTRAL GLOW ===== */
+    .central-glow {
+      position: fixed;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(25px);
+      opacity: 0.35;
+    }
+
+    .central-glow svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ===== SECTION DIVIDER ===== */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(94, 210, 156, 0.2) 25%,
+        rgba(94, 210, 156, 0.4) 50%,
+        rgba(94, 210, 156, 0.2) 75%,
+        transparent 100%
+      );
+      margin: 0;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 11, 10, 0.7) 0%,
+        transparent 100%
+      );
+      backdrop-filter: blur(4px);
+    }
+
+    .site-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .site-logo span {
+      color: #5ed29c;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .desktop-nav a {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.25s ease;
+      position: relative;
+    }
+
+    .desktop-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: #5ed29c;
+      transition: width 0.35s ease;
+    }
+
+    .desktop-nav a:hover {
+      color: #5ed29c;
+    }
+
+    .desktop-nav a:hover::after {
+      width: 100%;
+    }
+
+    .hamburger-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      padding: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .hamburger-btn:hover { color: #5ed29c; }
+
+    /* ===== MOBILE OVERLAY ===== */
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(7, 11, 10, 0.97);
+      backdrop-filter: blur(24px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .mobile-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-overlay .close-btn {
+      position: absolute;
+      top: 28px;
+      right: 48px;
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      padding: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .mobile-overlay .close-btn:hover { color: #5ed29c; }
+
+    .mobile-overlay a {
+      font-family: 'Inter', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.25s ease;
+    }
+
+    .mobile-overlay a:hover { color: #5ed29c; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 160px 48px 100px;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 820px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #5ed29c;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1.5px;
+      background: #5ed29c;
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+
+    .hero-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: clamp(36px, 6.5vw, 68px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .hero-title .highlight {
+      color: #5ed29c;
+    }
+
+    .hero-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 560px;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 34px;
+      border-radius: 9999px;
+      background: #5ed29c;
+      color: #070b0a;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: #7be0b0;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(94, 210, 156, 0.3);
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-primary svg {
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:hover svg {
+      transform: translateX(3px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 9999px;
+      background: transparent;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: #5ed29c;
+      color: #5ed29c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(94, 210, 156, 0.15);
+    }
+
+    /* ===== GENERIC SECTION STYLES ===== */
+    .section {
+      position: relative;
+      z-index: 5;
+      padding: 100px 48px;
+    }
+
+    .section-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #5ed29c;
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .section-heading .accent {
+      color: #5ed29c;
+    }
+
+    .section-sub {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 640px;
+      margin-bottom: 48px;
+    }
+
+    /* ===== PARA QUEM É ===== */
+    .for-who-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .for-who-item {
+      padding: 20px 24px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all 0.25s ease;
+    }
+
+    .for-who-item:hover {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(94, 210, 156, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .for-who-item .icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      color: #5ed29c;
+    }
+
+    /* ===== O QUE VOCÊ VAI APRENDER ===== */
+    .learn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .learn-card {
+      position: relative;
+      padding: 32px 28px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(6px);
+      transition: all 0.35s ease;
+      overflow: hidden;
+    }
+
+    .learn-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      border-radius: 16px;
+      background: linear-gradient(
+        160deg,
+        rgba(94, 210, 156, 0.15) 0%,
+        transparent 60%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      opacity: 0.5;
+    }
+
+    .learn-card:hover::before {
+      opacity: 1;
+    }
+
+    .learn-card:hover {
+      border-color: rgba(94, 210, 156, 0.2);
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .learn-card .num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      line-height: 1;
+      color: rgba(94, 210, 156, 0.15);
+      margin-bottom: 14px;
+    }
+
+    .learn-card h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .learn-card p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* ===== POR QUE APRENDER ===== */
+    .why-section .section-sub {
+      max-width: 680px;
+    }
+
+    .why-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .why-point {
+      padding: 18px 22px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .why-point:hover {
+      background: rgba(94, 210, 156, 0.05);
+      border-color: rgba(94, 210, 156, 0.2);
+      color: #5ed29c;
+    }
+
+    /* ===== COMO FUNCIONA ===== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      counter-reset: step;
+    }
+
+    .step-card {
+      counter-increment: step;
+      padding: 32px 28px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .step-card:hover {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(94, 210, 156, 0.15);
+      transform: translateY(-3px);
+    }
+
+    .step-card .step-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 48px;
+      line-height: 1;
+      background: linear-gradient(135deg, rgba(94, 210, 156, 0.2), rgba(94, 210, 156, 0.05));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* ===== DIFERENCIAIS ===== */
+    .diffs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .diff-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.75);
+      transition: all 0.25s ease;
+    }
+
+    .diff-item:hover {
+      background: rgba(255, 255, 255, 0.035);
+      border-color: rgba(94, 210, 156, 0.15);
+    }
+
+    .diff-item .check {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(94, 210, 156, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5ed29c;
+    }
+
+    /* ===== BENEFÍCIOS ===== */
+    .benefits-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      list-style: none;
+    }
+
+    .benefits-list li {
+      padding: 18px 22px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .benefits-list li:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(94, 210, 156, 0.15);
+    }
+
+    .benefits-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #5ed29c;
+    }
+
+    /* ===== DEPOIMENTOS ===== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      padding: 32px 28px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(94, 210, 156, 0.15);
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .testimonial-card .quote {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 20px;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .testimonial-card .quote::before {
+      content: '"';
+      position: absolute;
+      left: 0;
+      top: -4px;
+      font-size: 28px;
+      line-height: 1;
+      color: #5ed29c;
+      font-style: italic;
+    }
+
+    .testimonial-card .author {
+      font-size: 13px;
+      font-weight: 600;
+      color: #5ed29c;
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 720px;
+    }
+
+    .faq-item {
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+
+    .faq-item.active {
+      border-color: rgba(94, 210, 156, 0.2);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.25s ease;
+    }
+
+    .faq-question:hover {
+      color: #5ed29c;
+    }
+
+    .faq-question .chevron {
+      flex-shrink: 0;
+      transition: transform 0.35s ease;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .faq-item.active .chevron {
+      transform: rotate(180deg);
+      color: #5ed29c;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      padding: 0 24px;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      padding: 0 24px 20px;
+    }
+
+    .faq-answer p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ===== CTA FINAL ===== */
+    .cta-final {
+      position: relative;
+      z-index: 5;
+      padding: 120px 48px;
+    }
+
+    .cta-final-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cta-final .section-heading {
+      margin-bottom: 16px;
+    }
+
+    .cta-final p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 560px;
+      margin: 0 auto 40px;
+    }
+
+    .cta-final .btn-primary {
+      font-size: 14px;
+      padding: 16px 40px;
+    }
+
+    .cta-final .footer-tagline {
+      margin-top: 60px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cta-final .footer-tagline span {
+      color: #5ed29c;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .site-header { padding: 20px 28px; }
+      .hero { padding: 140px 28px 80px; }
+      .section { padding: 80px 28px; }
+      .cta-final { padding: 100px 28px; }
+    }
+
+    @media (max-width: 768px) {
+      .desktop-nav { display: none; }
+      .hamburger-btn { display: flex; align-items: center; justify-content: center; }
+
+      .site-header { padding: 18px 24px; }
+      .hero { padding: 120px 24px 60px; }
+      .hero-title { font-size: clamp(30px, 8vw, 42px); }
+      .hero-desc { font-size: 14px; }
+
+      .section { padding: 60px 24px; }
+      .cta-final { padding: 80px 24px; }
+
+      .grid-lines .line:nth-child(1),
+      .grid-lines .line:nth-child(3) { display: none; }
+
+      .central-glow { width: 500px; height: 300px; top: -40px; opacity: 0.25; }
+
+      .mobile-overlay .close-btn { top: 20px; right: 24px; }
+
+      .learn-grid { grid-template-columns: 1fr; }
+      .for-who-grid { grid-template-columns: 1fr; }
+      .why-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .site-header { padding: 14px 20px; }
+      .site-logo { font-size: 18px; }
+
+      .hero { padding: 100px 20px 50px; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary { width: 100%; justify-content: center; }
+
+      .section { padding: 50px 20px; }
+      .cta-final { padding: 60px 20px; }
+
+      .learn-card { padding: 24px 20px; }
+      .step-card { padding: 24px 20px; }
+      .testimonial-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== VIDEO BACKGROUND ===== -->
+  <div class="hero-video-wrapper">
+    <video id="hero-video" muted loop playsinline></video>
+    <div class="bottom-gradient"></div>
+  </div>
+
+  <!-- ===== GRID LINES ===== -->
+  <div class="grid-lines" aria-hidden="true">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+  <!-- ===== CENTRAL GLOW ===== -->
+  <div class="central-glow" aria-hidden="true">
+    <svg viewBox="0 0 900 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="450" cy="180" rx="420" ry="180" fill="#18a88b" fill-opacity="0.8" />
+    </svg>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <a href="/" class="site-logo">
+      <svg class="logo-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="14" cy="14" r="12" stroke="#5ed29c" stroke-width="1.5" fill="none"/>
+        <circle cx="14" cy="14" r="5" fill="#5ed29c"/>
+        <circle cx="14" cy="14" r="2" fill="#070b0a"/>
+      </svg>
+      <span>Marketing</span>do Zero
+    </a>
+
+    <nav>
+      <ul class="desktop-nav">
+        <li><a href="#para-quem">PÚBLICO</a></li>
+        <li><a href="#aprender">CONTEÚDO</a></li>
+        <li><a href="#como-funciona">FUNCIONA</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <button class="hamburger-btn" id="menu-btn" aria-label="Abrir menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    </button>
+  </header>
+
+  <!-- ===== MOBILE OVERLAY ===== -->
+  <div class="mobile-overlay" id="mobile-overlay">
+    <button class="close-btn" id="close-btn" aria-label="Fechar menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <a href="#para-quem">PÚBLICO</a>
+    <a href="#aprender">CONTEÚDO</a>
+    <a href="#como-funciona">FUNCIONA</a>
+    <a href="#faq">FAQ</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-eyebrow">Aprenda Marketing do Zero</span>
+
+        <h1 class="hero-title">
+          Descubra Como Transformar<br />Conhecimento em <span class="highlight">Oportunidades</span>
+        </h1>
+
+        <p class="hero-desc">
+          Marketing deixou de ser uma habilidade exclusiva de grandes empresas. Hoje, qualquer pessoa pode aprender as estratégias certas para atrair clientes, construir uma marca forte e aumentar resultados.
+        </p>
+
+        <p class="hero-desc" style="margin-bottom: 32px;">
+          Se você deseja iniciar uma nova carreira, desenvolver seu próprio negócio ou simplesmente entender como funciona o marketing moderno, esta pode ser a oportunidade ideal para começar.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#" class="btn-primary">
+            Quero Começar
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#aprender" class="btn-secondary">
+            Conhecer o Programa
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== PARA QUEM É ===== -->
+  <section class="section" id="para-quem">
+    <div class="section-inner">
+      <span class="section-label">Público</span>
+      <h2 class="section-heading">Este aprendizado foi criado<br />para quem deseja<span class="accent">:</span></h2>
+
+      <div class="for-who-grid">
+        <div class="for-who-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Dar os primeiros passos no marketing digital.
+        </div>
+        <div class="for-who-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Aprender estratégias utilizadas por empresas de todos os portes.
+        </div>
+        <div class="for-who-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          Desenvolver habilidades valorizadas pelo mercado.
+        </div>
+        <div class="for-who-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Criar campanhas mais eficientes.
+        </div>
+        <div class="for-who-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+          Compreender como gerar resultados de forma estratégica.
+        </div>
+        <div class="for-who-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Evoluir profissionalmente em um mercado em constante crescimento.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== O QUE VOCÊ VAI APRENDER ===== -->
+  <section class="section" id="aprender">
+    <div class="section-inner">
+      <span class="section-label">Conteúdo</span>
+      <h2 class="section-heading">O que você vai <span class="accent">aprender</span></h2>
+      <p class="section-sub">Uma jornada completa pelos fundamentos do marketing, do posicionamento à conversão.</p>
+
+      <div class="learn-grid">
+        <div class="learn-card">
+          <div class="num">01</div>
+          <h3>Fundamentos do Marketing</h3>
+          <p>Entenda os princípios que fazem empresas crescerem e como aplicar esses conceitos em diferentes contextos.</p>
+        </div>
+        <div class="learn-card">
+          <div class="num">02</div>
+          <h3>Posicionamento</h3>
+          <p>Aprenda a construir uma marca que seja lembrada pelo público.</p>
+        </div>
+        <div class="learn-card">
+          <div class="num">03</div>
+          <h3>Copywriting</h3>
+          <p>Escreva mensagens que despertam interesse e aumentam a conversão.</p>
+        </div>
+        <div class="learn-card">
+          <div class="num">04</div>
+          <h3>Redes Sociais</h3>
+          <p>Descubra como produzir conteúdo que gera alcance e relacionamento.</p>
+        </div>
+        <div class="learn-card">
+          <div class="num">05</div>
+          <h3>Tráfego Pago</h3>
+          <p>Conheça os conceitos fundamentais para anunciar de forma estratégica.</p>
+        </div>
+        <div class="learn-card">
+          <div class="num">06</div>
+          <h3>Funis de Venda</h3>
+          <p>Entenda como transformar visitantes em clientes através de uma jornada estruturada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== POR QUE APRENDER MARKETING ===== -->
+  <section class="section why-section">
+    <div class="section-inner">
+      <span class="section-label">Propósito</span>
+      <h2 class="section-heading">Por que aprender <span class="accent">marketing?</span></h2>
+      <p class="section-sub">
+        O marketing está presente em praticamente todos os segmentos do mercado. Empresas precisam atrair clientes. Profissionais precisam comunicar seu valor. Empreendedores precisam vender. Quem domina marketing desenvolve uma habilidade que pode ser aplicada em diferentes áreas e modelos de negócio.
+      </p>
+
+      <div class="why-list">
+        <div class="why-point">Empresas precisam atrair clientes</div>
+        <div class="why-point">Profissionais precisam comunicar seu valor</div>
+        <div class="why-point">Empreendedores precisam vender</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== COMO FUNCIONA ===== -->
+  <section class="section" id="como-funciona">
+    <div class="section-inner">
+      <span class="section-label">Jornada</span>
+      <h2 class="section-heading">Como <span class="accent">funciona</span></h2>
+      <p class="section-sub">Quatro passos simples para transformar seu conhecimento em resultado.</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Inscreva-se</h3>
+          <p>Garanta sua participação de forma simples.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Aprenda</h3>
+          <p>Tenha acesso ao conteúdo organizado em uma sequência lógica.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Coloque em prática</h3>
+          <p>Aplique os conhecimentos em projetos reais e desenvolva experiência.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>Continue evoluindo</h3>
+          <p>Expanda suas habilidades conforme avança na jornada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== DIFERENCIAIS ===== -->
+  <section class="section">
+    <div class="section-inner">
+      <span class="section-label">Diferenciais</span>
+      <h2 class="section-heading">Por que este programa é <span class="accent">diferente</span></h2>
+
+      <div class="diffs-grid">
+        <div class="diff-item">
+          <span class="check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Conteúdo organizado para iniciantes.
+        </div>
+        <div class="diff-item">
+          <span class="check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Linguagem clara e objetiva.
+        </div>
+        <div class="diff-item">
+          <span class="check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Aplicação prática.
+        </div>
+        <div class="diff-item">
+          <span class="check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Estratégias atuais.
+        </div>
+        <div class="diff-item">
+          <span class="check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Visão estratégica do marketing.
+        </div>
+        <div class="diff-item">
+          <span class="check">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          Aprendizado focado em desenvolvimento profissional.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== BENEFÍCIOS ===== -->
+  <section class="section">
+    <div class="section-inner">
+      <span class="section-label">Benefícios</span>
+      <h2 class="section-heading">O que você <span class="accent">ganha</span></h2>
+
+      <ul class="benefits-list">
+        <li>Desenvolva uma habilidade altamente valorizada.</li>
+        <li>Aprenda conceitos aplicáveis em qualquer negócio.</li>
+        <li>Entenda como construir estratégias eficientes.</li>
+        <li>Amplie suas possibilidades profissionais.</li>
+        <li>Tenha uma base sólida para continuar evoluindo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== DEPOIMENTOS ===== -->
+  <section class="section">
+    <div class="section-inner">
+      <span class="section-label">Depoimentos</span>
+      <h2 class="section-heading">Quem já passou por aqui <span class="accent">diz</span></h2>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="quote">
+            Antes eu não entendia nada sobre marketing. Hoje consigo enxergar oportunidades que antes passavam despercebidas.
+          </div>
+          <div class="author">Lucas A.</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote">
+            O conteúdo é organizado e fácil de acompanhar. Consegui colocar em prática desde as primeiras aulas.
+          </div>
+          <div class="author">Mariana S.</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote">
+            Aprender marketing mudou minha forma de enxergar negócios e comunicação.
+          </div>
+          <div class="author">Carlos R.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq">
+    <div class="section-inner">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-heading">Perguntas <span class="accent">frequentes</span></h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            Preciso ter experiência?
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer"><p>Não. O conteúdo foi pensado para quem está começando.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Quanto tempo leva?
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer"><p>Você aprende no seu ritmo.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Serve para empreendedores?
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer"><p>Sim. Os conceitos podem ser aplicados tanto por profissionais quanto por empresas.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Vou aprender apenas teoria?
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer"><p>O foco é compreender os conceitos e aplicá-los em situações reais.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ===== CTA FINAL ===== -->
+  <section class="cta-final">
+    <div class="cta-final-inner">
+      <span class="section-label">Comece agora</span>
+      <h2 class="section-heading">O próximo passo pode<br />começar <span class="accent">agora</span></h2>
+      <p>
+        O conhecimento em marketing abre portas para novas oportunidades, melhora sua capacidade de comunicação e ajuda a entender como empresas conquistam clientes. Quanto antes você começar, mais cedo poderá aplicar essas habilidades em sua carreira ou negócio.
+      </p>
+      <a href="#" class="btn-primary">
+        Quero Aprender Marketing
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <div class="footer-tagline">Aprenda. <span>Aplique.</span> Evolua.</div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // ===== HLS VIDEO =====
+      var video = document.getElementById('hero-video');
+      var videoSrc = 'https://stream.mux.com/tLkHO1qZoaaQOUeVWo8hEBeGQfySP02EPS02BmnNFyXys.m3u8';
+
+      if (Hls.isSupported()) {
+        var hls = new Hls({ enableWorker: false });
+        hls.loadSource(videoSrc);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, function () {
+          video.play().catch(function () {});
+        });
+      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = videoSrc;
+        video.addEventListener('loadedmetadata', function () {
+          video.play().catch(function () {});
+        });
+      }
+
+      // ===== MOBILE MENU =====
+      var menuBtn = document.getElementById('menu-btn');
+      var overlay = document.getElementById('mobile-overlay');
+      var closeBtn = document.getElementById('close-btn');
+      var overlayLinks = overlay.querySelectorAll('a');
+
+      function openMenu() {
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      menuBtn.addEventListener('click', openMenu);
+      closeBtn.addEventListener('click', closeMenu);
+
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeMenu();
+      });
+
+      overlayLinks.forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) {
+          closeMenu();
+        }
+      });
+
+      // ===== FAQ ACCORDION =====
+      var faqItems = document.querySelectorAll('.faq-item');
+
+      faqItems.forEach(function (item) {
+        var question = item.querySelector('.faq-question');
+        question.addEventListener('click', function () {
+          var isActive = item.classList.contains('active');
+
+          // Close all
+          faqItems.forEach(function (other) {
+            other.classList.remove('active');
+          });
+
+          // Toggle current
+          if (!isActive) {
+            item.classList.add('active');
+          }
+        });
+      });
+
+      // ===== SMOOTH NAV HIDE ON SCROLL (optional) =====
+      var header = document.querySelector('.site-header');
+      var lastScroll = 0;
+
+      window.addEventListener('scroll', function () {
+        var currentScroll = window.pageYOffset;
+
+        if (currentScroll > 80) {
+          header.style.background = 'rgba(7, 11, 10, 0.9)';
+          header.style.backdropFilter = 'blur(12px)';
+        } else {
+          header.style.background = 'linear-gradient(180deg, rgba(7, 11, 10, 0.7) 0%, transparent 100%)';
+          header.style.backdropFilter = 'blur(4px)';
+        }
+
+        lastScroll = currentScroll;
+      });
+    });
+  </script>
+</body>
+</html>
